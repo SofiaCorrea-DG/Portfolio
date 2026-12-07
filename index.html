@@ -78,6 +78,14 @@ section{padding:72px 0;position:relative;z-index:1}
 .about-text p+p{margin-top:14px}
 .profile-stack{position:relative;justify-self:center;width:min(300px,100%)}
 .profile-stack::before{content:'';position:absolute;inset:18px -18px -18px 18px;background:#e1b2f9;border-radius:6px;opacity:.9;transform:rotate(5deg);z-index:0}
+.meet-note{position:absolute;z-index:2;top:-112px;right:-16px;width:220px;height:112px;color:var(--text);pointer-events:none}
+.meet-text{position:absolute;top:0;right:0;font-family:'Segoe Print','Bradley Hand',cursive;font-size:24px;font-weight:600;line-height:1.1;white-space:nowrap;transform:rotate(-5deg)}
+.meet-letter{opacity:0;animation:meetWrite .07s ease-out forwards;animation-delay:calc(var(--i)*.055s)}
+.meet-arrow{position:absolute;right:38px;bottom:0;width:86px;height:80px;overflow:visible;animation:arrowBounce 1.8s ease-in-out 1.5s infinite}
+.meet-arrow path{fill:none;stroke:var(--text);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:150;stroke-dashoffset:150;animation:drawArrow 1.35s ease-out .3s forwards}
+@keyframes meetWrite{to{opacity:1}}
+@keyframes drawArrow{to{stroke-dashoffset:0}}
+@keyframes arrowBounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(7px) rotate(1deg)}}
 .profile-card{position:relative;z-index:1;background:#fff;padding:12px 12px 42px;border-radius:3px;box-shadow:0 18px 44px rgba(0,0,0,.16);transform:rotate(-3deg)}
 .profile-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 34%;border-radius:2px}
 .profile-note{position:absolute;left:18px;right:18px;bottom:13px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
@@ -195,7 +203,8 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
   .page{padding:0 24px}
   .hero h1{font-size:clamp(44px,13vw,72px)}
   .about-grid{grid-template-columns:1fr}
-  .profile-stack{justify-self:center;width:220px;margin-top:8px;margin-left:0}
+  .profile-stack{justify-self:center;width:220px;margin-top:94px;margin-left:0}
+  .meet-note{right:-22px;top:-92px;transform:scale(.9);transform-origin:bottom right}
   .skills-grid{grid-template-columns:repeat(2,1fr)}
   .skill-item:nth-child(1){border-radius:14px 0 0 0}
   .skill-item:nth-child(2){border-radius:0 14px 0 0}
@@ -228,6 +237,9 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
   section{padding:52px 0}
   .client-block{margin-bottom:44px}
   .client-header{align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .meet-letter,.meet-arrow,.meet-arrow path{animation:none;opacity:1;stroke-dashoffset:0}
 }
 </style>
 </head>
@@ -278,10 +290,10 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
       <span class="pill pl">Art Direction</span>
       <span class="pill pc">Branding</span>
       <span class="pill pr">Packaging</span>
-      <span class="pill pl">UI · UX</span>
+      <span class="pill pl">UX · UI</span>
     </div>
-    <p class="hero-bio" data-es="Diseño identidades que tienen algo para decir.<br>Dirección de Arte, comunicación estratégica y Diseño Gráfico.<br>También desarrollo estrategia creativa para marcas DTC, con paid media, copywriting, video y landing pages." data-en="I design identities that have something to say.<br>Art Direction, strategic communication and Graphic Design.<br>I also develop creative strategy for DTC brands across paid media, copywriting, video and landing pages.">I design identities that have something to say.<br>Art Direction, strategic communication and Graphic Design.<br>I also develop creative strategy for DTC brands across paid media, copywriting, video and landing pages.</p>
-    <div class="hero-cta"><a href="#portfolio" class="btn btn-primary" data-es="Ver trabajos" data-en="See work">Ver trabajos</a></div>
+    <p class="hero-bio" data-es="Diseño identidades que tienen algo para decir.<br>Dirección de Arte, comunicación estratégica y Diseño Gráfico.<br>También desarrollo estrategia creativa para marcas DTC, con paid media, copywriting, video y landing pages." data-en="I create identities with a point of view.<br>Art direction, strategic communication and graphic design.<br>I also shape creative strategy for DTC brands, bringing together paid media, copywriting, video and landing pages.">I create identities with a point of view.<br>Art direction, strategic communication and graphic design.<br>I also shape creative strategy for DTC brands, bringing together paid media, copywriting, video and landing pages.</p>
+    <div class="hero-cta"><a href="#portfolio" class="btn btn-primary" data-es="Ver trabajos" data-en="See my work">Ver trabajos</a></div>
   </section>
 
   <!-- SOBRE MI -->
@@ -291,12 +303,16 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
       <div>
         <h2 class="sec-title" data-es="Hola,<br>soy Chini." data-en="Hi,<br>I'm Chini.">Hola,<br>soy Chini.</h2>
         <div class="about-text">
-          <p><span data-es="Soy una persona proactiva y responsable a la que le gusta siempre estar en <strong>constante aprendizaje</strong>. Tengo 9 años de experiencia y conocimientos en <strong>Marketing Digital, Comunicación, Dirección de Arte y Diseño Gráfico</strong>." data-en="I'm a proactive and responsible person who loves being in a constant state of <strong>learning</strong>. I have 9 years of experience and knowledge in <strong>Digital Marketing, Communication, Art Direction and Graphic Design</strong>.">I'm a proactive and responsible person who loves being in a constant state of <strong>learning</strong>. I have 9 years of experience and knowledge in <strong>Digital Marketing, Communication, Art Direction and Graphic Design</strong>.</span></p>
-          <p><span data-es="También trabajo como Creative Strategist para marcas DTC. Combino insights de audiencia, paid media, copywriting, edición de video y landing pages para desarrollar ideas y contenido para distintas etapas del customer journey." data-en="I also work as a Creative Strategist for DTC brands. I combine audience insights, paid media, copywriting, video editing and landing pages to develop creative ideas and content across the customer journey.">I also work as a Creative Strategist for DTC brands. I combine audience insights, paid media, copywriting, video editing and landing pages to develop creative ideas and content across the customer journey.</span></p>
-          <p><span data-es="Hablo mucho y muy rápido, y diseño igual de rápido, pero con criterio." data-en="I talk a lot and very fast, and I design just as fast — but with purpose.">Hablo mucho y muy rápido, y diseño igual de rápido, pero con criterio.</span></p>
+          <p><span data-es="Soy una persona proactiva y responsable a la que le gusta siempre estar en <strong>constante aprendizaje</strong>. Tengo 9 años de experiencia y conocimientos en <strong>Marketing Digital, Comunicación, Dirección de Arte y Diseño Gráfico</strong>." data-en="I'm curious, proactive and always up for learning something new. Over the past nine years, I've worked across <strong>digital marketing, communications, art direction and graphic design</strong>.">I'm curious, proactive and always up for learning something new. Over the past nine years, I've worked across <strong>digital marketing, communications, art direction and graphic design</strong>.</span></p>
+          <p><span data-es="También trabajo como Creative Strategist para marcas DTC. Combino insights de audiencia, paid media, copywriting, edición de video y landing pages para desarrollar ideas y contenido para distintas etapas del customer journey." data-en="I also work as a Creative Strategist for DTC brands. I bring audience insights, paid media, copywriting, video and landing pages together to shape creative ideas for every step of the customer journey.">I also work as a Creative Strategist for DTC brands. I bring audience insights, paid media, copywriting, video and landing pages together to shape creative ideas for every step of the customer journey.</span></p>
+          <p><span data-es="Hablo mucho y muy rápido, y diseño igual de rápido, pero con criterio." data-en="I talk fast, think fast and design just as fast — always with intention.">Hablo mucho y muy rápido, y diseño igual de rápido, pero con criterio.</span></p>
         </div>
       </div>
       <div class="profile-stack">
+        <div class="meet-note" aria-hidden="true">
+          <span class="meet-text" id="meet-text"></span>
+          <svg class="meet-arrow" viewBox="0 0 86 80" aria-hidden="true"><path d="M8 5 C31 19 51 28 51 49 C51 62 46 68 43 73 M43 73 C38 66 35 61 33 57 M43 73 C49 67 53 62 57 58"/></svg>
+        </div>
         <figure class="profile-card">
           <img src="img/perfil/sofia-correa-new.jpg.jpg" alt="Sofía Correa">
           <figcaption class="profile-note">Sofía Correa</figcaption>
@@ -790,6 +806,12 @@ function applyLang(lang) {
   document.querySelectorAll('[data-es][data-en]').forEach(el => {
     el.innerHTML = el.getAttribute('data-' + lang);
   });
+  const meetText = document.getElementById('meet-text');
+  if (meetText) {
+    const phrase = lang === 'en' ? 'Meet the creative' : 'Conocé a la creativa';
+    meetText.setAttribute('aria-label', phrase);
+    meetText.innerHTML = [...phrase].map((letter, index) => `<span class="meet-letter" style="--i:${index}">${letter === ' ' ? '&nbsp;' : letter}</span>`).join('');
+  }
 }
 
 btnEs.addEventListener('click', () => applyLang('es'));
