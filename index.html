@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sofía Correa — Graphic Designer</title>
+<title>Sofía Correa — Creative Strategist &amp; Graphic Designer</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--rosa:#ff71ac;--celeste:#9af5f7;--lila:#d17af4;--bg:#e6e6e6;--text:#1a1a1a;--muted:#666;--glass:rgba(255,255,255,0.38);--glass-border:rgba(255,255,255,0.55)}
@@ -245,8 +245,8 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
   </button>
   <div class="lang-toggle">
     <span class="lang-label" data-es="Idioma" data-en="Language">Idioma</span>
-    <button class="lang-btn active" id="btn-es" title="Español">🇦🇷</button>
-    <button class="lang-btn" id="btn-en" title="English">🇺🇸</button>
+    <button class="lang-btn" id="btn-es" title="Español" aria-label="Cambiar a español" aria-pressed="false">🇦🇷</button>
+    <button class="lang-btn active" id="btn-en" title="English" aria-label="Switch to English" aria-pressed="true">🇺🇸</button>
   </div>
 </nav>
 
@@ -261,16 +261,18 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
 
   <!-- HERO -->
   <section class="hero" id="inicio" style="border:none;padding-top:80px">
-    <p class="hero-tag" data-es="Graphic Designer · Art and Creative Direction" data-en="Graphic Designer · Art and Creative Direction">Graphic Designer · Art and Creative Direction</p>
+    <p class="hero-tag" data-es="Creative Strategist · Diseñadora Gráfica · Dirección de Arte" data-en="Creative Strategist · Graphic Designer · Art Direction">Creative Strategist · Graphic Designer · Art Direction</p>
     <h1>Sofía<br><em>Correa</em></h1>
     <div class="pills">
-      <span class="pill pr">Creative Direction</span>
+      <span class="pill pr">Creative Strategy</span>
+      <span class="pill pl">DTC Performance</span>
+      <span class="pill pc">Paid Media</span>
       <span class="pill pl">Art Direction</span>
       <span class="pill pc">Branding</span>
       <span class="pill pr">Packaging</span>
       <span class="pill pl">UI · UX</span>
     </div>
-    <p class="hero-bio" data-es="Diseño identidades que tienen algo para decir.<br>Dirección de Arte, comunicación estratégica y Diseño Gráfico." data-en="I design identities that have something to say.<br>Art Direction, strategic communication and Graphic Design.">Diseño identidades que tienen algo para decir.<br>Dirección de Arte, comunicación estratégica y Diseño Gráfico.</p>
+    <p class="hero-bio" data-es="Combino estrategia creativa y diseño para desarrollar campañas DTC orientadas a performance.<br>Paid media, dirección de arte, copywriting, video y landing pages." data-en="I connect creative strategy and design to build performance-driven DTC campaigns.<br>Paid media, art direction, copywriting, video and landing pages.">I connect creative strategy and design to build performance-driven DTC campaigns.<br>Paid media, art direction, copywriting, video and landing pages.</p>
     <div class="hero-cta"><a href="#portfolio" class="btn btn-primary" data-es="Ver trabajos" data-en="See work">Ver trabajos</a></div>
   </section>
 
@@ -281,7 +283,7 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
       <div>
         <h2 class="sec-title" data-es="Hola,<br>soy Chini." data-en="Hi,<br>I'm Chini.">Hola,<br>soy Chini.</h2>
         <div class="about-text">
-          <p><span data-es="Soy una persona proactiva y responsable a la que le gusta siempre estar en <strong>constante aprendizaje</strong>. Tengo 9 años de experiencia y conocimientos en <strong>Marketing Digital, Comunicación, Dirección de Arte y Diseño Gráfico</strong>." data-en="I'm a proactive and responsible person who loves being in a constant state of <strong>learning</strong>. I have 9 years of experience in <strong>Digital Marketing, Communication, Art Direction and Graphic Design</strong>.">Soy una persona proactiva y responsable a la que le gusta siempre estar en <strong>constante aprendizaje</strong>. Tengo 9 años de experiencia y conocimientos en <strong>Marketing Digital, Comunicación, Dirección de Arte y Diseño Gráfico</strong>.</span></p>
+          <p><span data-es="Soy Creative Strategist y Diseñadora Gráfica, con <strong>10 años de experiencia en marketing de performance para DTC</strong>. Conecto insights de audiencia, paid media y diseño para desarrollar conceptos creativos, anuncios, landing pages y contenido para distintas etapas del customer journey." data-en="I'm a Creative Strategist and Graphic Designer with <strong>10 years of experience in DTC performance marketing</strong>. I connect audience insights, paid media and design to develop creative concepts, ads, landing pages and content across the customer journey.">I'm a Creative Strategist and Graphic Designer with <strong>10 years of experience in DTC performance marketing</strong>. I connect audience insights, paid media and design to develop creative concepts, ads, landing pages and content across the customer journey.</span></p>
           <p><span data-es="Hablo mucho y muy rápido, y diseño igual de rápido, pero con criterio." data-en="I talk a lot and very fast, and I design just as fast — but with purpose.">Hablo mucho y muy rápido, y diseño igual de rápido, pero con criterio.</span></p>
         </div>
       </div>
@@ -693,6 +695,12 @@ const btnEn = document.getElementById('btn-en');
 function applyLang(lang) {
   btnEs.classList.toggle('active', lang === 'es');
   btnEn.classList.toggle('active', lang === 'en');
+  btnEs.setAttribute('aria-pressed', String(lang === 'es'));
+  btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+  document.documentElement.lang = lang;
+  document.title = lang === 'en'
+    ? 'Sofía Correa — Creative Strategist & Graphic Designer'
+    : 'Sofía Correa — Creative Strategist & Diseñadora Gráfica';
   document.querySelectorAll('[data-es][data-en]').forEach(el => {
     el.innerHTML = el.getAttribute('data-' + lang);
   });
@@ -700,6 +708,7 @@ function applyLang(lang) {
 
 btnEs.addEventListener('click', () => applyLang('es'));
 btnEn.addEventListener('click', () => applyLang('en'));
+applyLang('en');
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
