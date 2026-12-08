@@ -177,6 +177,7 @@ section{padding:72px 0;position:relative;z-index:1}
 .lb.open{display:flex}
 .lb-inner{max-width:90vw;max-height:90vh;display:flex;align-items:center;justify-content:center}
 .lb-inner img,.lb-inner video{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:8px;display:block}
+.lb-count{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;letter-spacing:.08em;opacity:.85;display:none}.lb-count.visible{display:block}
 .lb-close{position:fixed;top:20px;right:24px;background:none;border:none;color:#fff;font-size:28px;cursor:pointer;opacity:.7;transition:opacity .2s;line-height:1}
 .lb-close:hover{opacity:1}
 .lb-prev,.lb-next{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:none;color:#fff;font-size:22px;cursor:pointer;padding:14px 12px;border-radius:8px;transition:background .2s}
@@ -363,10 +364,11 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
 
   <!-- LIGHTBOX -->
   <div class="lb" id="lb">
-    <button class="lb-close" id="lb-close">&#x2715;</button>
-    <button class="lb-prev" id="lb-prev">&#8249;</button>
+    <button class="lb-close" id="lb-close" aria-label="Close">&#x2715;</button>
+    <button class="lb-prev" id="lb-prev" aria-label="Previous slide">&#8249;</button>
     <div class="lb-inner" id="lb-inner"></div>
-    <button class="lb-next" id="lb-next">&#8250;</button>
+    <span class="lb-count" id="lb-count" aria-live="polite"></span>
+    <button class="lb-next" id="lb-next" aria-label="Next slide">&#8250;</button>
   </div>
 
   <!-- PORTFOLIO -->
@@ -535,20 +537,24 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
         <div class="strip" data-gallery="froya-organics">
           <div class="strip-item metriced" data-src="img/froya-organics/your-face-isnt-falling.webp" data-type="img"><img src="img/froya-organics/your-face-isnt-falling.webp" alt="Your face isn’t falling · Arnica Effect"><div class="si-label">Your face isn’t falling · Arnica Effect</div><div class="metric-tag"><strong>NC ROAS 0.54</strong><span>$9.8K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/window-closes-monday-night.webp" data-type="img"><img src="img/froya-organics/window-closes-monday-night.webp" alt="The window closes Monday night · Labor Day flash sale"><div class="si-label">The window closes Monday night · Labor Day flash sale</div><div class="metric-tag"><strong>NC ROAS 1.91</strong><span>$2.3K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/arnica-needle-01.png" data-type="img" data-carousel="img/froya-organics/arnica-needle-01.png|img/froya-organics/arnica-needle-02.png|img/froya-organics/arnica-needle-03.png|img/froya-organics/arnica-needle-04.png|img/froya-organics/arnica-needle-05.png" role="button" tabindex="0" aria-label="Open The Case for Arnica Over a Needle carousel"><img src="img/froya-organics/arnica-needle-01.png" alt="The Case for Arnica Over a Needle · carousel cover"><div class="si-label">The Case for Arnica Over a Needle · Carousel</div><div class="metric-tag"><strong>NC ROAS 0.50</strong><span>$2.5K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/two-waves.webp" data-type="img"><img src="img/froya-organics/two-waves.webp" alt="Two Waves · Two very different faces at 60"><div class="si-label">Two Waves · Two very different faces at 60</div><div class="metric-tag"><strong>NC ROAS 0.53</strong><span>$15.7K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/froyas-day-first-1000-orders.webp" data-type="img"><img src="img/froya-organics/froyas-day-first-1000-orders.webp" alt="Frøya’s Day · first 1,000 orders"><div class="si-label">Frøya’s Day · first 1,000 orders</div><div class="metric-tag"><strong>NC ROAS 1.90</strong><span>$1.7K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/turn-the-jar-around.png" data-type="img"><img src="img/froya-organics/turn-the-jar-around.png" alt="Turn the jar around · first ingredient"><div class="si-label">Turn the jar around · The first ingredient</div><div class="metric-tag"><strong>NC ROAS 0.83</strong><span>$5.0K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/fuller-under-eyes.webp" data-type="img"><img src="img/froya-organics/fuller-under-eyes.webp" alt="Arnica · Fuller under-eyes, not filled ones"><div class="si-label">Arnica · Fuller under-eyes, not filled ones</div><div class="metric-tag"><strong>NC ROAS 0.51</strong><span>$13.9K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/winter-skin-sale.webp" data-type="img"><img src="img/froya-organics/winter-skin-sale.webp" alt="Get ahead of winter skin · up to 46% off"><div class="si-label">Get ahead of winter skin · up to 46% off</div><div class="metric-tag"><strong>NC ROAS 1.25</strong><span>$12.9K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/ozempic-face-down-40-pounds.png" data-type="img"><img src="img/froya-organics/ozempic-face-down-40-pounds.png" alt="Down 40 pounds, up 10 years · same needle, same month"><div class="si-label">Down 40 pounds, up 10 years · Ozempic Face</div><div class="metric-tag"><strong>NC ROAS 0.54</strong><span>$9.8K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/pick-any-six.webp" data-type="img"><img src="img/froya-organics/pick-any-six.webp" alt="Pick any 6 of Frøya’s 14 products"><div class="si-label">Pick any 6 of Frøya’s 14 products</div><div class="metric-tag"><strong>NC ROAS 0.70</strong><span>$11.5K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/microneedling-speeds-it-up.png" data-type="img"><img src="img/froya-organics/microneedling-speeds-it-up.png" alt="Microneedling doesn’t turn back the clock · it speeds it up"><div class="si-label">Microneedling doesn’t turn back the clock</div><div class="metric-tag"><strong>NC ROAS 0.52</strong><span>$3.4K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/nikki-reed-black-friday.webp" data-type="img"><img src="img/froya-organics/nikki-reed-black-friday.webp" alt="Nikki Reed · Black Friday, up to 60% off"><div class="si-label">Nikki Reed · Black Friday, up to 60% off</div><div class="metric-tag"><strong>NC ROAS 1.00</strong><span>$11.4K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/your-30s-glow-recovered.png.png" data-type="img"><img src="img/froya-organics/your-30s-glow-recovered.png.png" alt="Your 30s glow, recovered"><div class="si-label">Your 30s glow, recovered</div><div class="metric-tag"><strong>NC ROAS 0.53</strong><span>$5.5K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/fill-all-six.webp" data-type="img"><img src="img/froya-organics/fill-all-six.webp" alt="Fill all 6 spots · Frøya bundle subscription"><div class="si-label">Fill all 6 spots · Frøya bundle subscription</div><div class="metric-tag"><strong>NC ROAS 0.69</strong><span>$16.4K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/froyas-day.webp" data-type="img"><img src="img/froya-organics/froyas-day.webp" alt="Frøya’s Day · up to 3 free balms"><div class="si-label">Frøya’s Day · up to 3 free balms</div><div class="metric-tag"><strong>NC ROAS 1.74</strong><span>$11.8K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/turkey-neck.webp" data-type="img"><img src="img/froya-organics/turkey-neck.webp" alt="Turkey Neck · The neck you thought you’d lost"><div class="si-label">Turkey Neck · The neck you thought you’d lost</div><div class="metric-tag"><strong>NC ROAS 0.45</strong><span>$25.2K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/balloon-letters-sale.webp" data-type="img"><img src="img/froya-organics/balloon-letters-sale.webp" alt="Up to 50% off · balloon letters + jars"><div class="si-label">Up to 50% off · balloon letters + jars</div><div class="metric-tag"><strong>NC ROAS 1.02</strong><span>$4.7K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/skip-coupon-hunt.webp" data-type="img"><img src="img/froya-organics/skip-coupon-hunt.webp" alt="Skip the coupon hunt · bundle discount"><div class="si-label">Skip the coupon hunt · bundle discount</div><div class="metric-tag"><strong>NC ROAS 0.62</strong><span>$20.8K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/clearance-sale.webp" data-type="img"><img src="img/froya-organics/clearance-sale.webp" alt="Clearance sale · up to 50% off"><div class="si-label">Clearance sale · up to 50% off</div><div class="metric-tag"><strong>NC ROAS 0.72</strong><span>$15.5K spend</span></div></div>
-          <div class="strip-item metriced" data-src="img/froya-organics/arnica-super-winner.webp" data-type="img"><img src="img/froya-organics/arnica-super-winner.webp" alt="Arnica · Ten days to clear a surgical bruise"><div class="si-label">Arnica · Ten days to clear a surgical bruise</div><div class="metric-tag"><strong>NC ROAS 0.39</strong><span>$114K spend</span></div></div>
-        </div>
+          <div class="strip-item metriced" data-src="img/froya-organics/arnica-super-winner.webp" data-type="img"><img src="img/froya-organics/arnica-super-winner.webp" alt="Arnica · Ten days to clear a surgical bruise"><div class="si-label">Arnica · Ten days to clear a surgical bruise</div><div class="metric-tag"><strong>NC ROAS 0.39</strong><span>$114K spend</span></div></div></div>
         <button class="strip-arrow right" data-dir="right">&#8250;</button>
       </div>
     </div>
@@ -701,12 +707,13 @@ document.querySelectorAll('.hero-pill[data-scroll]').forEach(button => {
 });
 
 // Lightbox
-let lbItems = [], lbIdx = 0;
+let lbItems = [], lbIdx = 0, lbIsCarousel = false;
 const lb = document.getElementById('lb');
 const lbInner = document.getElementById('lb-inner');
+const lbCount = document.getElementById('lb-count');
 
-function lbOpen(items, idx) {
-  lbItems = items; lbIdx = idx;
+function lbOpen(items, idx, isCarousel = false) {
+  lbItems = items; lbIdx = idx; lbIsCarousel = isCarousel;
   lbRender();
   lb.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -716,6 +723,7 @@ function lbClose() {
   lb.classList.remove('open');
   document.body.style.overflow = '';
   lbInner.innerHTML = '';
+  lbCount.classList.remove('visible');
 }
 
 function lbRender() {
@@ -728,8 +736,10 @@ function lbRender() {
   if (item.type === 'video') {
     lbInner.innerHTML = `<video src="${item.src}" controls autoplay style="max-width:90vw;max-height:90vh;border-radius:8px"></video>`;
   } else {
-    lbInner.innerHTML = `<img src="${item.src}" style="max-width:90vw;max-height:90vh;object-fit:contain;border-radius:8px">`;
+    lbInner.innerHTML = `<img src="${item.src}" alt="The Case for Arnica Over a Needle carousel slide ${lbIdx + 1}" style="max-width:90vw;max-height:90vh;object-fit:contain;border-radius:8px">`;
   }
+  lbCount.textContent = lbIsCarousel ? `${lbIdx + 1} / ${lbItems.length}` : '';
+  lbCount.classList.toggle('visible', lbIsCarousel);
 }
 
 document.getElementById('lb-close').addEventListener('click', lbClose);
@@ -807,7 +817,22 @@ document.querySelectorAll('.client-block').forEach(block => {
 
   strip.querySelectorAll('.strip-item').forEach(el => {
     const idx = items.findIndex(item => item.src === el.dataset.src && item.type === el.dataset.type);
-    if (idx >= 0) el.addEventListener('click', () => lbOpen(items, idx));
+    const openItem = () => {
+      if (el.dataset.carousel) {
+        const slides = el.dataset.carousel.split('|').map(src => ({ src, type: 'img' }));
+        lbOpen(slides, 0, true);
+      } else if (idx >= 0) {
+        lbOpen(items, idx);
+      }
+    };
+    if (el.dataset.carousel) {
+      el.addEventListener('click', openItem);
+      el.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openItem(); }
+      });
+    } else if (idx >= 0) {
+      el.addEventListener('click', openItem);
+    }
   });
 });
 
