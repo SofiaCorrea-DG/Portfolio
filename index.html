@@ -378,6 +378,7 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
       <button class="filter-btn active" data-filter="all" data-es="Todos" data-en="All">Todos</button>
       <button class="filter-btn" data-filter="branding">Branding</button>
       <button class="filter-btn" data-filter="art-direction" data-es="Dirección de Arte" data-en="Art Direction">Dirección de Arte</button>
+      <button class="filter-btn" data-filter="editorial-design" data-es="Diseño editorial" data-en="Editorial Design">Editorial Design</button>
       <button class="filter-btn" data-filter="dtc-performance" data-es="Marketing de Performance DTC" data-en="DTC Performance Marketing">DTC Performance Marketing</button>
     </div>
 
@@ -588,7 +589,7 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
     </div>
 
     <!-- AMAZON MUSIC -->
-    <div class="client-block" data-cat="art-direction">
+    <div class="client-block" data-cat="art-direction editorial-design">
       <div class="client-header">
         <span class="client-name">Amazon Music</span>
         <span class="client-tag ct-ui" data-es="Diseño editorial" data-en="Editorial Design">Editorial Design</span>
@@ -689,7 +690,7 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.add('active');
     const f = btn.dataset.filter;
     document.querySelectorAll('.client-block').forEach(block => {
-      block.classList.toggle('hidden', f !== 'all' && block.dataset.cat !== f);
+      block.classList.toggle('hidden', f !== 'all' && !block.dataset.cat.split(/\s+/).includes(f));
     });
   });
 });
