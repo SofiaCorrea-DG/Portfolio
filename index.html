@@ -70,7 +70,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .hero h1{font-size:clamp(52px,10vw,104px);font-weight:300;line-height:.95;letter-spacing:-.03em;margin-bottom:0}
 .hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--text)}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
-.pill{padding:6px 15px;border-radius:100px;font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;border:1px solid transparent}
+.pill{appearance:none;-webkit-appearance:none;font-family:inherit;text-align:center;cursor:pointer;padding:6px 15px;border-radius:100px;font-size:11px;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;border:1px solid transparent;transition:transform .18s ease,filter .18s ease}.pill:hover{transform:translateY(-2px);filter:saturate(1.08)}.pill:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .pr{background:rgba(255,113,172,.12);border-color:rgba(255,113,172,.35);color:#b5004a}
 .pl{background:rgba(209,122,244,.12);border-color:rgba(209,122,244,.35);color:#7a00b8}
 .pc{background:rgba(154,245,247,.18);border-color:rgba(154,245,247,.45);color:#007072}
@@ -294,13 +294,13 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
     <p class="hero-tag" data-es="Art Director - Graphic Designer - Creative Strategist" data-en="Art Director - Graphic Designer - Creative Strategist">Art Director - Graphic Designer - Creative Strategist</p>
     <h1>Sofía<br><em>Correa</em></h1>
     <div class="pills">
-      <span class="pill pr">Creative Strategy</span>
-      <span class="pill pl">DTC Performance</span>
-      <span class="pill pc">Paid Media</span>
-      <span class="pill pl">Art Direction</span>
-      <span class="pill pc">Branding</span>
-      <span class="pill pr">Packaging</span>
-      <span class="pill pl">UX · UI</span>
+      <button type="button" class="pill pr hero-pill" data-filter="dtc-performance">Creative Strategy</button>
+      <button type="button" class="pill pl hero-pill" data-filter="dtc-performance">DTC Performance</button>
+      
+      <button type="button" class="pill pl hero-pill" data-filter="art-direction">Art Direction</button>
+      <button type="button" class="pill pc hero-pill" data-filter="branding">Branding</button>
+      <button type="button" class="pill pr hero-pill" data-filter="branding">Packaging</button>
+      <button type="button" class="pill pl hero-pill" data-scroll="servicios">UX · UI</button>
     </div>
     <p class="hero-bio" data-es="Diseño identidades que tienen algo para decir.<br>Dirección de Arte, comunicación estratégica y Diseño Gráfico.<br>También desarrollo estrategia creativa para marcas DTC, con paid media, copywriting, video y landing pages." data-en="I like ideas with a point of view and a little personality. I bring them to life through art direction, design and creative strategy—from brand identities to DTC campaigns.">I like ideas with a point of view and a little personality. I bring them to life through art direction, design and creative strategy—from brand identities to DTC campaigns.</p>
     <div class="hero-cta"><a href="#portfolio" class="btn btn-primary" data-es="Ver trabajos" data-en="See my work">Ver trabajos</a></div>
@@ -341,7 +341,7 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
         <div class="skill-item"><div class="sk-name" data-es="Ilustración Digital" data-en="Digital Illustration">Ilustración Digital</div><div class="sk-bar"><div class="sk-fill" style="--w:78%"></div></div></div>
         <div class="skill-item"><div class="sk-name" data-es="Uso de IA" data-en="AI Tools">Uso de IA</div><div class="sk-bar"><div class="sk-fill" style="--w:85%"></div></div></div>
         <div class="skill-item"><div class="sk-name">Copywriting</div><div class="sk-bar"><div class="sk-fill" style="--w:85%"></div></div></div>
-        <div class="skill-item"><div class="sk-name" data-es="Escritura de guiones para DTC" data-en="DTC Script Writing">DTC Script Writing</div><div class="sk-bar"><div class="sk-fill" style="--w:85%"></div></div></div>
+        <div class="skill-item"><div class="sk-name" data-es="Escritura de guiones para DTC" data-en="DTC Script Writing">DTC Script Writing</div><div class="sk-bar"><div class="sk-fill" style="--w:85%"></div></div></div><div class="skill-item"><div class="sk-name">Paid Media · Meta Ads</div><div class="sk-bar"><div class="sk-fill" style="--w:85%"></div></div></div>
         <div class="skill-item"><div class="sk-name" data-es="Conceptualización" data-en="Concept Development">Conceptualización</div><div class="sk-bar"><div class="sk-fill" style="--w:85%"></div></div></div>
         <div class="skill-item"><div class="sk-name">e-Mail Marketing</div><div class="sk-bar"><div class="sk-fill" style="--w:75%"></div></div></div>
         <div class="skill-item"><div class="sk-name" data-es="HTML Avanzado" data-en="Advanced HTML">HTML Avanzado</div><div class="sk-bar"><div class="sk-fill" style="--w:90%"></div></div></div>
@@ -533,20 +533,20 @@ footer{position:relative;z-index:1;padding:28px 40px;display:flex;justify-conten
       <div class="strip-wrap">
         <button class="strip-arrow left" data-dir="left">&#8249;</button>
         <div class="strip" data-gallery="froya-organics">
-          <div class="strip-item metriced" data-src="img/froya-organics/pick-any-six.webp" data-type="img"><img src="img/froya-organics/pick-any-six.webp" alt="Pick any 6 of Frøya’s 14 products"><div class="si-label">Pick any 6 of Frøya’s 14 products</div><div class="metric-tag"><strong>NC ROAS 0.70</strong><span>$11.5K spend</span></div></div>
-          <div class="strip-item metriced" data-src="img/froya-organics/window-closes-monday-night.webp" data-type="img"><img src="img/froya-organics/window-closes-monday-night.webp" alt="The window closes Monday night · Labor Day flash sale"><div class="si-label">The window closes Monday night · Labor Day flash sale</div><div class="metric-tag"><strong>NC ROAS 1.91</strong><span>$2.3K spend</span></div></div>
-          <div class="strip-item metriced" data-src="img/froya-organics/fill-all-six.webp" data-type="img"><img src="img/froya-organics/fill-all-six.webp" alt="Fill all 6 spots · Frøya bundle subscription"><div class="si-label">Fill all 6 spots · Frøya bundle subscription</div><div class="metric-tag"><strong>NC ROAS 0.69</strong><span>$16.4K spend</span></div></div>
-          <div class="strip-item metriced" data-src="img/froya-organics/winter-skin-sale.webp" data-type="img"><img src="img/froya-organics/winter-skin-sale.webp" alt="Get ahead of winter skin · up to 46% off"><div class="si-label">Get ahead of winter skin · up to 46% off</div><div class="metric-tag"><strong>NC ROAS 1.25</strong><span>$12.9K spend</span></div></div>
-          <div class="strip-item metriced" data-src="img/froya-organics/skip-coupon-hunt.webp" data-type="img"><img src="img/froya-organics/skip-coupon-hunt.webp" alt="Skip the coupon hunt · bundle discount"><div class="si-label">Skip the coupon hunt · bundle discount</div><div class="metric-tag"><strong>NC ROAS 0.62</strong><span>$20.8K spend</span></div></div>
-          <div class="strip-item metriced" data-src="img/froya-organics/nikki-reed-black-friday.webp" data-type="img"><img src="img/froya-organics/nikki-reed-black-friday.webp" alt="Nikki Reed · Black Friday, up to 60% off"><div class="si-label">Nikki Reed · Black Friday, up to 60% off</div><div class="metric-tag"><strong>NC ROAS 1.00</strong><span>$11.4K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/your-face-isnt-falling.webp" data-type="img"><img src="img/froya-organics/your-face-isnt-falling.webp" alt="Your face isn’t falling · Arnica Effect"><div class="si-label">Your face isn’t falling · Arnica Effect</div><div class="metric-tag"><strong>NC ROAS 0.54</strong><span>$9.8K spend</span></div></div>
-          <div class="strip-item metriced" data-src="img/froya-organics/froyas-day.webp" data-type="img"><img src="img/froya-organics/froyas-day.webp" alt="Frøya’s Day · up to 3 free balms"><div class="si-label">Frøya’s Day · up to 3 free balms</div><div class="metric-tag"><strong>NC ROAS 1.74</strong><span>$11.8K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/window-closes-monday-night.webp" data-type="img"><img src="img/froya-organics/window-closes-monday-night.webp" alt="The window closes Monday night · Labor Day flash sale"><div class="si-label">The window closes Monday night · Labor Day flash sale</div><div class="metric-tag"><strong>NC ROAS 1.91</strong><span>$2.3K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/two-waves.webp" data-type="img"><img src="img/froya-organics/two-waves.webp" alt="Two Waves · Two very different faces at 60"><div class="si-label">Two Waves · Two very different faces at 60</div><div class="metric-tag"><strong>NC ROAS 0.53</strong><span>$15.7K spend</span></div></div>
-          <div class="strip-item metriced" data-src="img/froya-organics/balloon-letters-sale.webp" data-type="img"><img src="img/froya-organics/balloon-letters-sale.webp" alt="Up to 50% off · balloon letters + jars"><div class="si-label">Up to 50% off · balloon letters + jars</div><div class="metric-tag"><strong>NC ROAS 1.02</strong><span>$4.7K spend</span></div></div>
-          <div class="strip-item metriced" data-src="img/froya-organics/fuller-under-eyes.webp" data-type="img"><img src="img/froya-organics/fuller-under-eyes.webp" alt="Arnica · Fuller under-eyes, not filled ones"><div class="si-label">Arnica · Fuller under-eyes, not filled ones</div><div class="metric-tag"><strong>NC ROAS 0.51</strong><span>$13.9K spend</span></div></div>
-          <div class="strip-item metriced" data-src="img/froya-organics/clearance-sale.webp" data-type="img"><img src="img/froya-organics/clearance-sale.webp" alt="Clearance sale · up to 50% off"><div class="si-label">Clearance sale · up to 50% off</div><div class="metric-tag"><strong>NC ROAS 0.72</strong><span>$15.5K spend</span></div></div>
-          <div class="strip-item metriced" data-src="img/froya-organics/turkey-neck.webp" data-type="img"><img src="img/froya-organics/turkey-neck.webp" alt="Turkey Neck · The neck you thought you’d lost"><div class="si-label">Turkey Neck · The neck you thought you’d lost</div><div class="metric-tag"><strong>NC ROAS 0.45</strong><span>$25.2K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/froyas-day-first-1000-orders.webp" data-type="img"><img src="img/froya-organics/froyas-day-first-1000-orders.webp" alt="Frøya’s Day · first 1,000 orders"><div class="si-label">Frøya’s Day · first 1,000 orders</div><div class="metric-tag"><strong>NC ROAS 1.90</strong><span>$1.7K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/fuller-under-eyes.webp" data-type="img"><img src="img/froya-organics/fuller-under-eyes.webp" alt="Arnica · Fuller under-eyes, not filled ones"><div class="si-label">Arnica · Fuller under-eyes, not filled ones</div><div class="metric-tag"><strong>NC ROAS 0.51</strong><span>$13.9K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/winter-skin-sale.webp" data-type="img"><img src="img/froya-organics/winter-skin-sale.webp" alt="Get ahead of winter skin · up to 46% off"><div class="si-label">Get ahead of winter skin · up to 46% off</div><div class="metric-tag"><strong>NC ROAS 1.25</strong><span>$12.9K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/pick-any-six.webp" data-type="img"><img src="img/froya-organics/pick-any-six.webp" alt="Pick any 6 of Frøya’s 14 products"><div class="si-label">Pick any 6 of Frøya’s 14 products</div><div class="metric-tag"><strong>NC ROAS 0.70</strong><span>$11.5K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/nikki-reed-black-friday.webp" data-type="img"><img src="img/froya-organics/nikki-reed-black-friday.webp" alt="Nikki Reed · Black Friday, up to 60% off"><div class="si-label">Nikki Reed · Black Friday, up to 60% off</div><div class="metric-tag"><strong>NC ROAS 1.00</strong><span>$11.4K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/fill-all-six.webp" data-type="img"><img src="img/froya-organics/fill-all-six.webp" alt="Fill all 6 spots · Frøya bundle subscription"><div class="si-label">Fill all 6 spots · Frøya bundle subscription</div><div class="metric-tag"><strong>NC ROAS 0.69</strong><span>$16.4K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/froyas-day.webp" data-type="img"><img src="img/froya-organics/froyas-day.webp" alt="Frøya’s Day · up to 3 free balms"><div class="si-label">Frøya’s Day · up to 3 free balms</div><div class="metric-tag"><strong>NC ROAS 1.74</strong><span>$11.8K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/turkey-neck.webp" data-type="img"><img src="img/froya-organics/turkey-neck.webp" alt="Turkey Neck · The neck you thought you’d lost"><div class="si-label">Turkey Neck · The neck you thought you’d lost</div><div class="metric-tag"><strong>NC ROAS 0.45</strong><span>$25.2K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/balloon-letters-sale.webp" data-type="img"><img src="img/froya-organics/balloon-letters-sale.webp" alt="Up to 50% off · balloon letters + jars"><div class="si-label">Up to 50% off · balloon letters + jars</div><div class="metric-tag"><strong>NC ROAS 1.02</strong><span>$4.7K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/skip-coupon-hunt.webp" data-type="img"><img src="img/froya-organics/skip-coupon-hunt.webp" alt="Skip the coupon hunt · bundle discount"><div class="si-label">Skip the coupon hunt · bundle discount</div><div class="metric-tag"><strong>NC ROAS 0.62</strong><span>$20.8K spend</span></div></div>
+          <div class="strip-item metriced" data-src="img/froya-organics/clearance-sale.webp" data-type="img"><img src="img/froya-organics/clearance-sale.webp" alt="Clearance sale · up to 50% off"><div class="si-label">Clearance sale · up to 50% off</div><div class="metric-tag"><strong>NC ROAS 0.72</strong><span>$15.5K spend</span></div></div>
           <div class="strip-item metriced" data-src="img/froya-organics/arnica-super-winner.webp" data-type="img"><img src="img/froya-organics/arnica-super-winner.webp" alt="Arnica · Ten days to clear a surgical bruise"><div class="si-label">Arnica · Ten days to clear a surgical bruise</div><div class="metric-tag"><strong>NC ROAS 0.39</strong><span>$114K spend</span></div></div>
         </div>
         <button class="strip-arrow right" data-dir="right">&#8250;</button>
@@ -683,6 +683,20 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     document.querySelectorAll('.client-block').forEach(block => {
       block.classList.toggle('hidden', f !== 'all' && block.dataset.cat !== f);
     });
+  });
+});
+
+// Hero topic buttons
+document.querySelectorAll('.hero-pill[data-filter]').forEach(button => {
+  button.addEventListener('click', () => {
+    const filterButton = document.querySelector(`.filter-btn[data-filter="${button.dataset.filter}"]`);
+    if (filterButton) filterButton.click();
+    document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+document.querySelectorAll('.hero-pill[data-scroll]').forEach(button => {
+  button.addEventListener('click', () => {
+    document.getElementById(button.dataset.scroll).scrollIntoView({ behavior: 'smooth' });
   });
 });
 
